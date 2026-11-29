@@ -1,1 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101326">
+<title>Stock Market Playground | Learn. Practice. Level Up.</title>
+<meta name="description" content="A beginner-friendly trading playground that teaches candlesticks, VWAP, 9 EMA, pullbacks, and patient practice with interactive challenges.">
+<style>
+:root{--bg:#101326;--panel:#1b203b;--panel2:#252b4b;--ink:#f7f7ff;--muted:#b8bdd8;--lime:#b7f36b;--cyan:#6de4ee;--pink:#ff7db8;--gold:#ffd166;--red:#ff777e;--green:#63e6a4;--line:#394064}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,#252c55 0,transparent 38%),var(--bg);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1050px;margin:auto;padding:18px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-weight:1000;letter-spacing:1px;font-size:14px;color:var(--lime)}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#272e50;border:1px solid #424a70;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800}
+.hero{background:linear-gradient(135deg,#343c70,#222747 65%,#263e4d);border:1px solid #56608a;border-radius:26px;padding:24px;position:relative;overflow:hidden}.hero:after{content:"📈";position:absolute;right:20px;bottom:-18px;font-size:110px;opacity:.18;transform:rotate(-10deg)}.eyebrow{color:var(--lime);font-size:12px;font-weight:1000;letter-spacing:2px}.hero h1{font-size:clamp(30px,7vw,54px);line-height:.98;margin:10px 0 12px;max-width:650px}.hero p{max-width:650px;color:#e1e4fa;line-height:1.55;margin:0 0 18px}.hero strong{color:var(--gold)}.btn{background:var(--lime);color:#172018;border-radius:14px;padding:13px 18px;font-weight:1000;box-shadow:0 4px 0 #6f9d39}.btn.secondary{background:#343d67;color:white;box-shadow:none;border:1px solid #59638f}.btn.pink{background:var(--pink);color:#2b1320;box-shadow:0 4px 0 #a74776}.btn:active{transform:translateY(3px);box-shadow:none}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 12px}.section-title h2{margin:0;font-size:23px}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;text-align:left;color:var(--ink);min-height:145px;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:var(--lime)}.tile .emoji{font-size:32px;display:block;margin-bottom:9px}.tile b{display:block;font-size:17px;margin-bottom:5px}.tile small{color:var(--muted);line-height:1.4}.tile.done{border-color:#4c986e;background:#1b342f}.tile.locked{opacity:.48}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}.panel h3{margin:0 0 8px;font-size:20px}.muted{color:var(--muted);line-height:1.5}.lesson{display:none}.lesson.active{display:block}.back{background:transparent;color:var(--cyan);font-weight:900;padding:5px 0 14px}.big-picture{display:flex;align-items:center;justify-content:center;min-height:130px;background:#11172c;border-radius:18px;margin:14px 0;padding:15px}.candle{width:42px;height:105px;position:relative;display:flex;align-items:center;justify-content:center}.wick{position:absolute;width:4px;height:100%;background:#dce2f7;border-radius:5px}.bodyc{width:30px;height:55px;border-radius:5px;z-index:1}.green{background:var(--green)}.red{background:var(--red)}.choice{display:block;width:100%;text-align:left;background:#282f52;color:white;border:1px solid #424c78;border-radius:14px;padding:14px;margin:9px 0;font-weight:800}.choice.correct{border-color:var(--green);background:#1b3b32}.choice.wrong{border-color:var(--red);background:#402536}.feedback{padding:14px;border-radius:14px;margin-top:12px;font-weight:900;display:none;line-height:1.45}.feedback.show{display:block}.feedback.good{background:#1d4937;color:#c8ffdf}.feedback.bad{background:#4a2936;color:#ffd7df}
+.chart-wrap{background:#11172c;border:1px solid #333c61;border-radius:18px;padding:10px;margin:12px 0}.chart-wrap svg{width:100%;height:auto;display:block}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:8px 5px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls .btn{flex:1;min-width:110px}.progress{height:10px;background:#343b5e;border-radius:99px;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0;transition:.3s}
+.rule{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;padding:13px;background:#252b4b;border-radius:15px;margin:9px 0}.time{font-size:17px;font-weight:1000;color:var(--gold)}.rule b{display:block}.rule small{color:var(--muted)}
+.footer{text-align:center;color:#8f96ba;font-size:11px;line-height:1.6;margin:30px auto 0;max-width:700px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:34px}.tile{min-height:165px}}
+@media(max-width:420px){.top{align-items:flex-start;flex-direction:column}.hero{padding:20px}.grid{gap:9px}.tile{padding:13px;min-height:138px}.tile b{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">★ SENSTACK LEARNING LAB PRESENTS</div>
+    <div class="stats"><div class="pill">⭐ POINTS: <span id="points">0</span></div><div class="pill">🏅 LEVEL: <span id="level">ROOKIE</span></div><div class="pill">🔥 STREAK: <span id="streak">0</span></div></div>
+  </header>
 
+  <section class="hero" id="home">
+    <div class="eyebrow">YOUR TRADING PRACTICE ARCADE</div>
+    <h1>STOCK MARKET<br>PLAYGROUND</h1>
+    <p><strong>GOOD MORNING, TRADER!</strong> It’s almost time to trade. We’ve got 4 hours to get this money! But first, we need a plan. Smart traders WATCH, WAIT, and LEARN. No chasing candles.</p>
+    <button class="btn" onclick="openLesson('candles')">LET’S START LEARNING →</button>
+  </section>
+
+  <div class="section-title"><h2>Choose your playground</h2><span>Learn it. Practice it. Earn stars.</span></div>
+  <div class="grid">
+    <button class="tile" id="tile-candles" onclick="openLesson('candles')"><span class="emoji">🕯️</span><b>1. Meet the Candles</b><small>What is a candlestick? Learn green and red.</small></button>
+    <button class="tile" id="tile-lines" onclick="openLesson('lines')"><span class="emoji">〰️</span><b>2. Meet the Lines</b><small>Learn VWAP and the 9 EMA.</small></button>
+    <button class="tile" id="tile-pullback" onclick="openLesson('pullback')"><span class="emoji">↘️</span><b>3. Catch the Pullback</b><small>Spot the dip and the move back up.</small></button>
+    <button class="tile" id="tile-practice" onclick="openLesson('practice')"><span class="emoji">🎮</span><b>4. Trading Playground</b><small>Make a practice choice. No real money.</small></button>
+  </div>
+
+  <section class="panel" id="rules">
+    <h3>📌 Your strategy cheat sheet</h3>
+    <p class="muted">Your setup is looking for price to move back ABOVE both lines after dipping below them. The candle must CLOSE above both lines before you count it as a signal.</p>
+    <div class="rule"><div class="time">BEFORE<br>11 AM</div><div><b>Wait for a 5-minute candle to CLOSE above VWAP and 9 EMA.</b><small>Not a quick peek. Wait for the candle to finish.</small></div></div>
+    <div class="rule"><div class="time">AFTER<br>11 AM</div><div><b>Wait for a 15-minute candle to CLOSE above VWAP and 9 EMA.</b><small>Same idea. A longer candle gives the signal more time to form.</small></div></div>
+    <p class="muted"><b>Important:</b> This is a practice lesson, not a promise of profit or a recommendation to buy. Real charts can give false signals.</p>
+  </section>
+
+  <section class="lesson panel" id="lesson-candles">
+    <button class="back" onclick="goHome()">← BACK TO PLAYGROUND</button>
+    <div class="eyebrow">LEVEL 1 · MEET THE CANDLES</div><h2>What is a candlestick?</h2>
+    <div class="big-picture">
+      <div style="text-align:center"><div class="candle"><i class="wick"></i><i class="bodyc green"></i></div><b style="color:var(--green)">GREEN = UP</b></div>
+      <div style="width:35px"></div>
+      <div style="text-align:center"><div class="candle"><i class="wick"></i><i class="bodyc red"></i></div><b style="color:var(--red)">RED = DOWN</b></div>
+    </div>
+    <p class="muted">A candlestick is a little picture that shows how the price moved during a set amount of time. It shows where the price STARTED and where it FINISHED. The skinny lines show how high or low the price went.</p>
+    <h3>Quick question!</h3><p>What is a candlestick?</p>
+    <button class="choice" onclick="answer(this,false,'candles')">A. A candle that smells good.</button>
+    <button class="choice" onclick="answer(this,true,'candles')">B. A picture showing how a stock’s price moved.</button>
+    <button class="choice" onclick="answer(this,false,'candles')">C. A type of birthday cake.</button>
+    <div class="feedback" id="feedback-candles"></div>
+  </section>
+
+  <section class="lesson panel" id="lesson-lines">
+    <button class="back" onclick="goHome()">← BACK TO PLAYGROUND</button>
+    <div class="eyebrow">LEVEL 2 · MEET THE LINES</div><h2>Two lines. Two jobs.</h2>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 620 235" role="img" aria-label="Illustration of price candles with VWAP and 9 EMA lines">
+        <g stroke="#303958" stroke-width="1"><path d="M15 35H605M15 85H605M15 135H605M15 185H605"/></g>
+        <path d="M20 148 C95 130 120 138 180 119 S275 130 330 105 S435 112 490 85 S555 92 600 65" fill="none" stroke="#6de4ee" stroke-width="4"/>
+        <path d="M20 164 C90 158 130 150 180 145 S275 140 330 126 S435 115 490 108 S555 98 600 91" fill="none" stroke="#ffd166" stroke-width="4"/>
+        <g stroke-width="3">
+          <path d="M70 72V154" stroke="#63e6a4"/><rect x="59" y="98" width="22" height="38" rx="3" fill="#63e6a4"/>
+          <path d="M145 66V142" stroke="#ff777e"/><rect x="134" y="87" width="22" height="38" rx="3" fill="#ff777e"/>
+          <path d="M220 86V170" stroke="#ff777e"/><rect x="209" y="112" width="22" height="38" rx="3" fill="#ff777e"/>
+          <path d="M295 55V142" stroke="#63e6a4"/><rect x="284" y="76" width="22" height="45" rx="3" fill="#63e6a4"/>
+          <path d="M370 42V122" stroke="#63e6a4"/><rect x="359" y="60" width="22" height="42" rx="3" fill="#63e6a4"/>
+          <path d="M445 34V111" stroke="#63e6a4"/><rect x="434" y="51" width="22" height="42" rx="3" fill="#63e6a4"/>
+          <path d="M520 22V91" stroke="#63e6a4"/><rect x="509" y="37" width="22" height="39" rx="3" fill="#63e6a4"/>
+        </g>
+      </svg>
+      <div class="chart-legend"><span><i class="dot" style="background:#6de4ee"></i>VWAP</span><span><i class="dot" style="background:#ffd166"></i>9 EMA</span><span><i class="dot" style="background:#63e6a4"></i>Price candles</span></div>
+    </div>
+    <p><b style="color:var(--cyan)">VWAP</b> is like the day’s average-price guide. It uses how much trading happened at each price.</p>
+    <p><b style="color:var(--gold)">9 EMA</b> is a quick line that follows recent prices more closely.</p>
+    <p class="muted">Think of them as two guide rails. In this strategy, we want the price candle to finish above BOTH lines before we call it a possible signal.</p>
+    <h3>Quick question!</h3><p>For this strategy, where should the candle CLOSE?</p>
+    <button class="choice" onclick="answer(this,false,'lines')">A. Below both lines.</button>
+    <button class="choice" onclick="answer(this,true,'lines')">B. Above both VWAP and 9 EMA.</button>
+    <button class="choice" onclick="answer(this,false,'lines')">C. Anywhere. Lines are just decoration.</button>
+    <div class="feedback" id="feedback-lines"></div>
+  </section>
+
+  <section class="lesson panel" id="lesson-pullback">
+    <button class="back" onclick="goHome()">← BACK TO PLAYGROUND</button>
+    <div class="eyebrow">LEVEL 3 · CATCH THE PULLBACK</div><h2>Dip down. Climb back up.</h2>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 620 245" role="img" aria-label="Illustration showing price falling below two guide lines then climbing back above">
+        <g stroke="#303958"><path d="M15 50H605M15 100H605M15 150H605M15 200H605"/></g>
+        <path d="M15 115H605" stroke="#6de4ee" stroke-width="4" stroke-dasharray="9 6"/>
+        <path d="M15 137H605" stroke="#ffd166" stroke-width="4" stroke-dasharray="9 6"/>
+        <polyline points="25,65 90,82 150,105 210,155 270,180 330,160 390,125 450,90 510,65 590,42" fill="none" stroke="#f7f7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="270" cy="180" r="9" fill="#ff777e"/><circle cx="510" cy="65" r="9" fill="#63e6a4"/>
+        <text x="235" y="218" fill="#ff9ba1" font-size="16" font-weight="bold">DIP</text><text x="470" y="32" fill="#8df3bc" font-size="16" font-weight="bold">BACK ABOVE</text>
+      </svg>
+      <div class="chart-legend"><span><i class="dot" style="background:#6de4ee"></i>VWAP</span><span><i class="dot" style="background:#ffd166"></i>9 EMA</span><span>White line = price path (illustration)</span></div>
+    </div>
+    <p class="muted">A pullback is a little move down while the price has been moving up. Your setup waits for price to go UNDER both guide lines, then come BACK OVER both.</p>
+    <h3>What do we do when price is still UNDER both lines?</h3>
+    <button class="choice" onclick="answer(this,true,'pullback')">A. WAIT. The setup is not ready.</button>
+    <button class="choice" onclick="answer(this,false,'pullback')">B. Jump in because we are excited.</button>
+    <button class="choice" onclick="answer(this,false,'pullback')">C. Guess what happens next.</button>
+    <div class="feedback" id="feedback-pullback"></div>
+  </section>
+
+  <section class="lesson panel" id="lesson-practice">
+    <button class="back" onclick="goHome()">← BACK TO PLAYGROUND</button>
+    <div class="eyebrow">LEVEL 4 · PRACTICE ROUND</div><h2>Can you wait for the signal?</h2>
+    <p class="muted">This is a made-up chart for learning. Read the situation, then choose your move.</p>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 620 260" role="img" aria-label="Practice chart with a pullback and recovery above two guide lines">
+        <g stroke="#303958"><path d="M15 45H605M15 95H605M15 145H605M15 195H605"/></g>
+        <path d="M15 145 C150 140 230 135 310 130 S470 125 605 120" fill="none" stroke="#6de4ee" stroke-width="4"/>
+        <path d="M15 164 C150 158 230 155 310 151 S470 148 605 143" fill="none" stroke="#ffd166" stroke-width="4"/>
+        <g stroke-width="3">
+          <path d="M65 52V132" stroke="#63e6a4"/><rect x="54" y="70" width="22" height="45" fill="#63e6a4"/>
+          <path d="M135 60V155" stroke="#ff777e"/><rect x="124" y="90" width="22" height="50" fill="#ff777e"/>
+          <path d="M205 105V195" stroke="#ff777e"/><rect x="194" y="125" width="22" height="50" fill="#ff777e"/>
+          <path d="M275 125V210" stroke="#ff777e"/><rect x="264" y="150" width="22" height="42" fill="#ff777e"/>
+          <path d="M345 90V180" stroke="#63e6a4"/><rect x="334" y="112" width="22" height="50" fill="#63e6a4"/>
+          <path d="M415 60V150" stroke="#63e6a4"/><rect x="404" y="78" width="22" height="54" fill="#63e6a4"/>
+          <path d="M485 38V120" stroke="#63e6a4"/><rect x="474" y="55" width="22" height="50" fill="#63e6a4"/>
+          <path d="M555 28V100" stroke="#63e6a4"/><rect x="544" y="43" width="22" height="42" fill="#63e6a4"/>
+        </g>
+      </svg>
+      <div class="chart-legend"><span><i class="dot" style="background:#6de4ee"></i>VWAP</span><span><i class="dot" style="background:#ffd166"></i>9 EMA</span><span><i class="dot" style="background:#63e6a4"></i>Green candles</span></div>
+    </div>
+    <div class="panel" style="background:#252b4b">
+      <b>SCENARIO</b><p class="muted" style="margin-bottom:0">Price dipped under both lines. Now a green candle has moved back above both. It is 10:20 AM. The 5-minute candle is STILL OPEN. What do you do?</p>
+    </div>
+    <button class="choice" onclick="practiceAnswer(this,'early')">A. ENTER NOW! It looks good!</button>
+    <button class="choice" onclick="practiceAnswer(this,'wait')">B. WAIT for the 5-minute candle to CLOSE above both lines.</button>
+    <button class="choice" onclick="practiceAnswer(this,'skip')">C. SIT OUT because I do not understand the chart.</button>
+    <div class="feedback" id="practice-feedback"></div>
+    <div class="controls"><button class="btn secondary" onclick="newScenario()">NEXT PRACTICE SCENARIO ↻</button></div>
+  </section>
+
+  <div class="footer">PRACTICE ONLY · This playground uses illustrations and made-up scenarios, not live prices. Trading can lose money. A setup is never a guarantee. Learn the rules, practice without money, and never risk money needed for bills or family.</div>
+</div>
+<script>
+let points=0, streak=0, completed=new Set();
+const names={candles:'candles',lines:'lines',pullback:'pullback',practice:'practice'};
+function updateStats(){document.getElementById('points').textContent=points;document.getElementById('streak').textContent=streak;let n=points>=100?'CHART BOSS':points>=60?'PRO STUDENT':points>=30?'LINE SPOTTER':'ROOKIE';document.getElementById('level').textContent=n;}
+function openLesson(id){document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));document.getElementById('lesson-'+id).classList.add('active');document.getElementById('rules').style.display='none';document.getElementById('home').style.display='none';document.querySelector('.section-title').style.display='none';document.querySelector('.grid').style.display='none';document.getElementById('lesson-'+id).scrollIntoView({behavior:'smooth',block:'start'});}
+function goHome(){document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));document.getElementById('rules').style.display='block';document.getElementById('home').style.display='block';document.querySelector('.section-title').style.display='flex';document.querySelector('.grid').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
+function answer(el,correct,id){let box=document.getElementById('feedback-'+id);let parent=el.parentElement;parent.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b===el)b.classList.add(correct?'correct':'wrong')});box.className='feedback show '+(correct?'good':'bad');if(correct){points+=10;streak++;completed.add(id);document.getElementById('tile-'+id).classList.add('done');box.innerHTML='GREAT JOB, TRADER! YOU JUST GOT IT! ⭐ +10 PRACTICE POINTS. '+(id==='candles'?'A candlestick shows price movement.':id==='lines'?'We want the candle to close above BOTH lines.':'Waiting is a real trading skill.');}else{streak=0;box.innerHTML='NOT QUITE. No shame. Read the lesson again and take another shot. The market will still be there.';}updateStats();}
+function practiceAnswer(el,choice){let box=document.getElementById('practice-feedback');document.querySelectorAll('#lesson-practice .choice').forEach(b=>b.disabled=true);el.classList.add(choice==='wait'?'correct':'wrong');if(choice==='wait'){points+=15;streak++;box.className='feedback show good';box.innerHTML='GREAT TRADE! YOU WAITED FOR THE CANDLE TO CLOSE. ⭐ +15 PRACTICE POINTS. Patience is part of the plan.';}else if(choice==='early'){streak=0;box.className='feedback show bad';box.innerHTML='YOU’RE TOO EARLY ON THIS TRADE! The candle is still open. It can move back down before it closes. WAIT.';}else{streak++;points+=5;box.className='feedback show good';box.innerHTML='SMART TO SIT OUT WHEN YOU ARE UNSURE. Protecting your pretend money is a win. ⭐ +5 POINTS.';}updateStats();}
+let scenario=0;
+function newScenario(){scenario++;let box=document.getElementById('practice-feedback');box.className='feedback show';box.style.background='#252b4b';box.style.color='white';document.querySelectorAll('#lesson-practice .choice').forEach(b=>b.disabled=false);document.querySelectorAll('#lesson-practice .choice').forEach(b=>b.classList.remove('correct','wrong'));if(scenario%2){box.innerHTML='NEW SCENARIO: It is 11:35 AM. Price is back above both lines, but the 15-minute candle has 6 minutes left. What is the smart move?';document.querySelectorAll('#lesson-practice .choice')[0].textContent='A. ENTER before it closes.';document.querySelectorAll('#lesson-practice .choice')[1].textContent='B. WAIT for the 15-minute candle to close above both lines.';document.querySelectorAll('#lesson-practice .choice')[2].textContent='C. Buy because the candle is green.';document.querySelectorAll('#lesson-practice .choice')[1].onclick=function(){practiceAnswer(this,'wait')};}else{box.innerHTML='NEW SCENARIO: It is 9:45 AM. The 5-minute candle closed below VWAP and the 9 EMA. What now?';document.querySelectorAll('#lesson-practice .choice')[0].textContent='A. Enter anyway.';document.querySelectorAll('#lesson-practice .choice')[1].textContent='B. Wait. The signal is not there.';document.querySelectorAll('#lesson-practice .choice')[2].textContent='C. Guess and hope.';document.querySelectorAll('#lesson-practice .choice')[1].onclick=function(){practiceAnswer(this,'wait')};}document.querySelectorAll('#lesson-practice .choice')[0].onclick=function(){practiceAnswer(this,'early')};document.querySelectorAll('#lesson-practice .choice')[2].onclick=function(){practiceAnswer(this,'skip')};}
+</script>
+</body>
+</html>
